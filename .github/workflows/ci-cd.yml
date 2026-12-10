@@ -36,7 +36,10 @@ jobs:
     needs: build-and-test
     runs-on: ubuntu-latest # Fixed the typo here
     if: github.ref == 'refs/heads/main'
+    environment:
+      name: Production
+      url: https://portfolio-backend-fsqx.onrender.com
     steps:
       - name: Deploy to Render
         # This calls the URL you stored in GitHub Secrets
-        run: curl -X POST ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: curl -fsS -X POST "${{ secrets.RENDER_DEPLOY_HOOK }}"
